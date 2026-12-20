@@ -14,5 +14,11 @@ fn main() {
 
     // 03: pin to single CPU 3 (mask 8)
     assert(proc_affinity::pin_cpu(aff, 8, cores) == 0 && cores == 1 && aff.active_mask == 8);
+
+    // 04: invalid cpu count diagnostic
+    var bad_aff = proc_affinity::AffinitySet { num_cpus: 0, active_mask: 0 };
+    let rc_cpu = proc_affinity::pin_cpu(bad_aff, 1, cores);
+    assert(rc_cpu == 1 && proc_affinity::affinity_diagnostic(rc_cpu) == "invalid cpu count");
+    assert(proc_affinity::affinity_diagnostic(0) == "ok");
     print("E2E OK");
 }
