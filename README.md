@@ -1,6 +1,6 @@
 # k-proc-affinity
 
-K0136 · 处理器亲和性 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0136 · 处理器亲和性 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 处理器核心亲和性掩码管理器，校验非空且所有置位核心均在线，拒绝离线/越界核心并统计绑定核心数。
 
@@ -11,7 +11,7 @@ K0136 · 处理器亲和性 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import proc_affinity;`：
 
 ```sh
-k add kense-labs/k-proc-affinity --version "^0.1.0"
+k add kense-labs/k-proc-affinity --version "^0.1.1"
 k lock
 k audit
 ```
