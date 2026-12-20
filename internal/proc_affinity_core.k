@@ -1,4 +1,4 @@
-namespace core;
+namespace proc_affinity_core;
 import std;
 
 fn online_mask(n_cpus: i64) -> u64 {
