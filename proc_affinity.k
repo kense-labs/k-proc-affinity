@@ -7,13 +7,13 @@ struct AffinitySet {
     active_mask: u64 = 15,
 }
 
-fn affinity_diagnostic(rc: i64) -> const u8[:] {
+inline fn affinity_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid cpu count"; }
     return "affinity mask empty or references offline cpu";
 }
 
-fn pin_cpu(aff: AffinitySet&, req_mask: u64, pinned_cores: i64&) -> i64 {
+inline fn pin_cpu(aff: AffinitySet&, req_mask: u64, pinned_cores: i64&) -> i64 {
     pinned_cores = 0;
     if aff.num_cpus < 1 || aff.num_cpus > 64 {
         return 1;
