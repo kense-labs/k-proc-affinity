@@ -3,8 +3,13 @@
 建议导入名为 `proc_affinity`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-pin_cpu(input, options) -> Result
-affinity_diagnostic(error) -> Diagnostic
+pin_cpu(aff: AffinitySet&, req_mask: u64, pinned_cores: i64&) -> i64
+pin_single_cpu(aff: AffinitySet&, cpu_id: i64) -> i64
+reset_affinity(aff: AffinitySet&) -> i64
+is_cpu_pinned(aff: AffinitySet&, cpu_id: i64) -> bool
+pinned_count(aff: AffinitySet&) -> i64
+first_pinned_cpu(aff: AffinitySet&) -> i64
+affinity_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

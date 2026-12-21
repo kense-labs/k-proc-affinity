@@ -2,6 +2,11 @@
 
 All notable changes to `k-proc-affinity` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `pin_single_cpu`, `reset_affinity`, `is_cpu_pinned`, `pinned_count`, and `first_pinned_cpu` to complete the `proc_affinity` API.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

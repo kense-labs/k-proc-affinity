@@ -25,4 +25,9 @@ fn main() {
             k += 1;
         }
     }
+    var aff = proc_affinity::AffinitySet { num_cpus: 4, active_mask: 15 };
+    let rc1 = proc_affinity::pin_single_cpu(aff, 2);
+    law(k, true, rc1 == 0 && proc_affinity::is_cpu_pinned(aff, 2), proc_affinity::first_pinned_cpu(aff) == 2 && proc_affinity::pinned_count(aff) == 1); k += 1;
+    let rc2 = proc_affinity::reset_affinity(aff);
+    law(k, true, rc2 == 0, proc_affinity::pinned_count(aff) == 4 && proc_affinity::first_pinned_cpu(aff) == 0); k += 1;
 }
