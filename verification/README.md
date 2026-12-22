@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a2cde9a7a3f3fe6451d4b6b8a91997d264a3f691`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1e3b87f77b174ad33327b3b80b4e23a28592ef84`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为处理器核心亲和性掩码管理器，校验非空且所有置位核心均在线，拒绝离线/越界核心并统计绑定核心数。
-- [独立判据及枚举](model.k) 生成 48 个观察值，期望为真的有 25 个，为假的有 23 个。
+- [独立判据及枚举](model.k) 生成 50 个观察值，期望为真的有 27 个，为假的有 23 个。
 - 输入边界为在线核心数 2..4 与目标亲和掩码 0..15 的全组合，验证空掩码与离线位拒绝及绑定核心计数精确性。
-- 契约文件 SHA-256 为 `ecd80b1bc8ad4a5de7bb94672e6637ce67ac78647e06c864cafd117164e08741`。
+- 契约文件 SHA-256 为 `47c58ca37ae57f034bb2a0384cc13834bdaabe6a5d85538c44c5bb789333ff33`。
 
 ## 结果
 
 ```text
-states: 95 generated, 48 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=47 Evaluate=47
+states: 99 generated, 50 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=49 Evaluate=49
 VERDICT: PASS
-states: 97 generated, 49 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=48 Evaluate=48
+states: 101 generated, 51 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=50 Evaluate=50
 VERDICT: PASS
 ```
 
