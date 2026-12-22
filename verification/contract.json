@@ -4,5 +4,12 @@
   "mutant": [
     "if req_mask == 0 || (req_mask & (~valid_mask)) != 0",
     "if req_mask == 0"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 50,
+    "prefix": 49,
+    "previousFull": 48,
+    "previousSource": "a2cde9a7a3f3fe6451d4b6b8a91997d264a3f691",
+    "preservedRowsSha256": "57965c179f7867d99adf46b66078325746c9d61aaf143feb2ed628121d26dbaf"
+  }
 }
